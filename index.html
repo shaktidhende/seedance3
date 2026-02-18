@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seedance 3 | AI Video Gen</title>
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --accent: #ff0055;
+        }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .container { text-align: center; max-width: 600px; }
+        h1 { font-size: 3rem; margin-bottom: 10px; background: linear-gradient(45deg, #ff0055, #ff5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        input, button { padding: 15px; border-radius: 8px; border: none; font-size: 1rem; width: 100%; margin-top: 10px; box-sizing: border-box; }
+        input { background: #222; color: #fff; border: 1px solid #333; }
+        button { background: var(--accent); color: #fff; font-weight: bold; cursor: pointer; }
+        button:hover { opacity: 0.9; }
+        .video-placeholder { margin-top: 30px; height: 300px; background: #111; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #444; border: 1px dashed #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Seedance 3</h1>
+        <p>Next-Gen AI Video Generation Sandbox</p>
+        
+        <input type="text" id="prompt" placeholder="Describe your video (e.g., 'A cyberpunk city in rain')...">
+        <button onclick="generate()">Generate Video</button>
+        
+        <div class="video-placeholder" id="preview">
+            [ Video Preview Area ]
+        </div>
+    </div>
+
+    <script>
+        function generate() {
+            const prompt = document.getElementById('prompt').value;
+            if(!prompt) return alert("Please enter a prompt");
+            
+            const preview = document.getElementById('preview');
+            preview.innerHTML = "Generating... (Simulation)";
+            preview.style.color = "#ff0055";
+            
+            // Placeholder for API Call
+            setTimeout(() => {
+                preview.innerHTML = "API Not Connected Yet";
+                preview.style.color = "#fff";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
